@@ -50,14 +50,27 @@ footer { color:var(--muted); font-size:12.5px; text-align:center; margin-top:28p
   <nav class="jump" id="jump"></nav>
   <main id="finds"></main>
   <footer>
-    #ad · As an Amazon Associate I earn from qualifying purchases.<br>
+    As an Amazon Associate I earn from qualifying purchases.<br>
     Prices are from when each reel was posted and may have changed. Model visuals are AI-generated.
   </footer>
 </div>
 <script>
 // Newest first. To add a reel: put a new entry at the top (num, title, note, img, items).
+// Optional from: 'YYYY-MM-DD' hides an entry until 7:25 PM IST that day (for scheduled posts).
 const TAG = 'thefindedi0fa-21';
 const FINDS = [
+  { num: '11', from: '2026-12-09', title: 'Goa trip packing? One bag for everything', note: 'Mini backpack · lightweight, water-resistant', img: 'img/find11.jpg',
+    items: [{ name: 'TS Mini Backpack', price: '₹999', asin: 'B0FRGHRSHC' }] },
+  { num: '12', from: '2026-12-08', title: 'A gift under ₹600 she will actually use', note: 'Zip-around monogram print wallet', img: 'img/find12.jpg',
+    items: [{ name: 'Lavie Zip Wallet', price: '₹559', asin: 'B0F13VVWT7' }] },
+  { num: '10', from: '2026-12-07', title: 'Baguette bags are back, made in India', note: 'Handcrafted print shoulder bag', img: 'img/find10.jpg',
+    items: [{ name: 'ZOUK Baguette Bag', price: '₹752', asin: 'B0BQMVR9S1' }] },
+  { num: '08', from: '2026-12-06', title: 'The cutest bag: the viral knot bag', note: 'Knitted cat knot wristlet', img: 'img/find08.jpg',
+    items: [{ name: 'Kawn Knit Cat Bag', price: '₹284', asin: 'B0D6MVJ2T8' }] },
+  { num: '07', from: '2026-12-05', title: 'Looks ₹5,000. Costs ₹749', note: 'Woven box clutch · gold chain, hard-case', img: 'img/find07.jpg',
+    items: [{ name: 'Lavie Woven Box Clutch', price: '₹749', asin: 'B094J474T3' }] },
+  { num: '06', from: '2026-12-04', title: 'Shaadi guest look: the potli everyone asks about', note: 'Silk blend · pearl handle', img: 'img/find06.jpg',
+    items: [{ name: 'ITALISH Pearl Potli', price: '₹799', asin: 'B0GT4ML6PD' }] },
   { num: '05', title: 'Shaadi season: one clutch for every function', note: 'Gold glitter clutch with chain · fits your phone', img: 'img/find05.jpg',
     items: [{ name: 'Lyrovo Glitter Clutch', price: '₹441', asin: 'B0F6TZ572V' }] },
   { num: '04', title: 'The half-moon bag everyone wants', note: 'Trending crossbody · phone, wallet, keys', img: 'img/find04.jpg',
@@ -73,8 +86,8 @@ const FINDS = [
       { name: 'The Purple Tree Print Tote', price: '₹1,425', asin: 'B0GTFPN6VR' },
       { name: 'Prplet Puffy Tote', price: '₹929', asin: 'B0FKY5PDWJ' },
       { name: 'Womanix Hobo Tote', price: '₹849', asin: 'B0DCSBTBF2' }] }
-];
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+].filter(f => !f.from || Date.now() >= Date.parse(f.from + 'T19:25:00+05:30'));
+const esc =s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 document.getElementById('jump').innerHTML = FINDS.map(f => `<a href="#${f.num}">#${f.num}</a>`).join('');
 document.getElementById('finds').innerHTML = FINDS.map((f, i) => `
   <section class="find" id="${f.num}">
